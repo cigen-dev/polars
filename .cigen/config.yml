@@ -1,0 +1,549 @@
+provider: github
+templates:
+  rust:
+    toolchains:
+    - rust
+    github:
+      if: '!github.event.pull_request.draft'
+    env:
+      RUSTFLAGS: -C debuginfo=0
+      RUST_BACKTRACE: '1'
+    inputs:
+    - crates/**
+    - Cargo.toml
+  requirements:
+    env:
+      PYTHONUTF8: '1'
+    inputs:
+    - py-polars/requirements-dev.txt
+    - py-polars/requirements-ci.txt
+workflows:
+  ci:
+    skip: planner
+    jobs:
+      rust-test:
+        extends: rust
+        modules:
+        - rust
+        matrix:
+          os:
+          - ubuntu-latest
+          - windows-latest
+        image: ${{ matrix.os }}
+        inputs:
+        - examples/**
+        steps:
+        - &id001
+          name: Watch free disk
+          if: runner.os == 'Linux'
+          run: 'nohup sh -c ''while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done'' >/dev/null 2>&1 &
+
+            df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"'
+          shell: bash
+          trust_inputs: logs free disk for a trial run; reads no repository file
+        - run: cargo test --lib --tests --bins --all-features -p polars-arrow -p polars-cli -p polars-compute -p polars-core -p polars-defs -p polars-io -p polars-io-ext-ffi -p polars-lazy -p polars-ops
+            -p polars-parquet -p polars-plan -p polars-row -p polars-sql -p polars-stream -p polars-time -p polars-utils
+          shell: bash
+        - run: cargo test --lib -p polars-iceberg
+          if: runner.os == 'Linux'
+          shell: bash
+        - &id002
+          name: Lowest free disk
+          if: always() && runner.os == 'Linux'
+          run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+          shell: bash
+          trust_inputs: logs free disk for a trial run; reads no repository file
+      rust-integration:
+        extends: rust
+        modules:
+        - rust
+        matrix:
+          os:
+          - ubuntu-latest
+          - windows-latest
+        image: ${{ matrix.os }}
+        inputs:
+        - examples/**
+        steps:
+        - *id001
+        - run: cargo test --all-features -p polars --test it
+          shell: bash
+        - *id002
+      check-features:
+        extends: rust
+        modules:
+        - rust:
+            tools:
+            - cargo-hack
+        inputs:
+        - pyo3-polars/**
+        steps:
+        - *id001
+        - run: cargo hack check -p polars --each-feature --no-dev-deps && cargo check -p polars-stream
+        - run: cargo check -p pyo3-polars --no-default-features --features pyo3-polars/derive,polars/bigidx
+        - *id002
+      check-dsl-schema:
+        extends: rust
+        modules:
+        - rust
+        steps:
+        - *id001
+        - run: cargo build --all-features
+        - run: ./target/debug/dsl-schema check-hashes
+        - *id002
+      clippy-nightly:
+        toolchains:
+        - rust
+        - python
+        extends: rust
+        modules:
+        - rust:
+            components:
+            - clippy
+        inputs:
+        - examples/**
+        - pyo3-polars/**
+        - py-polars/src/**
+        - py-polars/Cargo.toml
+        - py-polars/polars-database/**
+        - py-polars/polars-iceberg/**
+        - py-polars/runtime/**
+        - docs/source/src/rust/**
+        - tools/cargo-fail-warning.py
+        steps:
+        - run: python3 tools/cargo-fail-warning.py clippy --workspace --all-targets --all-features --locked -- -W clippy::dbg_macro
+      clippy-stable:
+        toolchains:
+        - rust
+        - python
+        extends: rust
+        modules:
+        - rust:
+            toolchain: stable
+            components:
+            - clippy
+        inputs:
+        - examples/**
+        - pyo3-polars/**
+        - py-polars/src/**
+        - py-polars/Cargo.toml
+        - py-polars/polars-database/**
+        - py-polars/polars-iceberg/**
+        - py-polars/runtime/**
+        - docs/source/src/rust/**
+        - tools/cargo-fail-warning.py
+        steps:
+        - run: python3 tools/cargo-fail-warning.py clippy --all-targets --locked -- -W clippy::dbg_macro
+      rustfmt:
+        toolchains:
+        - rust
+        modules:
+        - rust:
+            components:
+            - rustfmt
+            cache: false
+        inputs:
+        - crates/**
+        - examples/**
+        - pyo3-polars/**
+        - py-polars/**/*.rs
+        - docs/source/src/rust/**
+        - rustfmt.toml
+        steps:
+        - run: cargo fmt --all --check
+      miri:
+        toolchains:
+        - rust
+        modules:
+        - rust:
+            components:
+            - miri
+            cache: false
+        inputs:
+        - crates/**
+        - Cargo.toml
+        env:
+          MIRIFLAGS: -Zmiri-disable-isolation -Zmiri-ignore-leaks -Zmiri-disable-stacked-borrows
+          POLARS_ALLOW_EXTENSION: '1'
+          POLARS_OVERRIDE_TOTAL_MEMORY_MB: '1000'
+        steps:
+        - *id001
+        - run: cargo miri setup
+        - run: cargo miri test --features object -p polars-core
+        - *id002
+      deny:
+        toolchains:
+        - rust
+        modules:
+        - rust:
+            tools:
+            - cargo-deny
+            cache: false
+        inputs:
+        - deny.toml
+        - Cargo.toml
+        - crates/*/Cargo.toml
+        - py-polars/**/Cargo.toml
+        - pyo3-polars/**/Cargo.toml
+        steps:
+        - run: cargo deny check
+      rust-docs:
+        extends: rust
+        modules:
+        - rust:
+            components:
+            - rust-docs
+        env:
+          RUSTDOCFLAGS: --cfg docsrs -D warnings --allow=rustdoc::redundant-explicit-links
+        steps:
+        - run: make doctest
+          working-directory: crates
+      python-wheels:
+        toolchains:
+        - rust
+        - python
+        extends: rust
+        inputs:
+        - py-polars/runtime/**
+        - py-polars/polars-iceberg/**
+        - py-polars/polars-database/**
+        - py-polars/src/**
+        - py-polars/Cargo.toml
+        modules:
+        - python:
+            version: '3.14'
+            install: false
+        artifacts:
+        - path: py-polars/dist
+        steps:
+        - *id001
+        - run: pip install 'maturin>=1.15.0'
+        - run: maturin build --profile dev --manifest-path py-polars/runtime/polars-runtime-32/Cargo.toml --features numa --out py-polars/dist
+        - run: maturin build --profile dev --manifest-path py-polars/polars-iceberg/Cargo.toml --out py-polars/dist
+        - run: maturin build --profile dev --manifest-path py-polars/polars-database/Cargo.toml --out py-polars/dist
+        - *id002
+      python-test:
+        toolchains:
+        - python
+        extends: requirements
+        needs:
+        - python-wheels
+        matrix:
+        - python: '3.11'
+          variant: default
+          morsel: '100000'
+        - python: '3.12'
+          variant: default
+          morsel: '100000'
+        - python: '3.13'
+          variant: default
+          morsel: '100000'
+        - python: '3.14'
+          variant: default
+          morsel: '100000'
+        - python: '3.14'
+          variant: default
+          morsel: '4'
+        - python: '3.14'
+          variant: in_memory
+          morsel: '100000'
+        inputs:
+        - py-polars/src/**
+        - py-polars/tests/**
+        - py-polars/pyproject.toml
+        - docs/source/src/python/**
+        modules:
+        - python:
+            version: ${{ matrix.python }}
+            install: false
+        env:
+          POLARS_IDEAL_MORSEL_SIZE: ${{ matrix.morsel }}
+          POLARS_TIMEOUT_MS: '60000'
+          EXTRA_PYTEST_MARKERS: ${{ (matrix.morsel == '4' || (github.event_name == 'pull_request' && matrix.python != '3.14')) && ' and not slow' || '' }}
+        steps:
+        - run: pip install uv
+        - run: 'uv pip install --system -U typing-extensions
+
+            uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
+
+            uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
+
+            uv pip install --system --no-deps -e .
+
+            uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
+
+            '
+          working-directory: py-polars
+        - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
+        - run: 'python tests/docs/run_doctest.py
+
+            pytest tests/docs/test_user_guide.py -m docs
+
+            '
+          if: github.event_name != 'push' && matrix.python == '3.14' && matrix.variant == 'default'
+          working-directory: py-polars
+        - run: pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS"
+          if: matrix.variant == 'default'
+          working-directory: py-polars
+        - run: pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS"
+          if: matrix.variant == 'in_memory'
+          env:
+            POLARS_ENGINE_AFFINITY: in-memory
+          working-directory: py-polars
+        - run: pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS" tests/unit/io/
+          if: matrix.variant == 'default'
+          env:
+            POLARS_FORCE_ASYNC: '1'
+          working-directory: py-polars
+        - run: 'pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS" tests/unit/io/test_multiscan.py
+
+            pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS" tests/unit/io/test_scan_row_deletion.py
+
+            pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS" tests/unit/io/test_iceberg.py
+
+            pytest -n auto -m "not release and not benchmark and not docs$EXTRA_PYTEST_MARKERS" tests/unit/io/test_iceberg_plugin_suite.py
+
+            '
+          if: matrix.variant == 'default'
+          env:
+            POLARS_FORCE_EMPTY_READER_CAPABILITIES: '1'
+          working-directory: py-polars
+        - run: "for d in pandas pyarrow fsspec matplotlib backports.zoneinfo connectorx pyiceberg deltalake xlsx2csv; do\n  pip uninstall \"$d\" -y\n  python -c 'import polars'\ndone\n"
+          trust_inputs: uninstalls packages by name and imports polars, which the job's inputs cover
+          if: matrix.python == '3.14'
+          working-directory: py-polars
+      python-test-windows:
+        toolchains:
+        - rust
+        - python
+        extends: requirements
+        image: windows-latest
+        inputs:
+        - crates/**
+        - Cargo.toml
+        - py-polars/src/**
+        - py-polars/tests/**
+        - py-polars/pyproject.toml
+        - py-polars/runtime/**
+        - py-polars/polars-iceberg/**
+        - py-polars/polars-database/**
+        - py-polars/Cargo.toml
+        modules:
+        - rust
+        - python:
+            version: '3.14'
+            install: false
+        env:
+          RUSTFLAGS: -C debuginfo=0
+          RUST_BACKTRACE: '1'
+          POLARS_IDEAL_MORSEL_SIZE: '100000'
+          POLARS_TIMEOUT_MS: '60000'
+        steps:
+        - run: Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1
+          shell: powershell
+          trust_inputs: a runner setting that lets paths pass 260 characters
+        - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
+        - run: pip install uv
+        - run: 'uv pip install --system -U typing-extensions
+
+            uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
+
+            uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
+
+            uv pip install --system --no-deps -e .
+
+            maturin build --profile dev --manifest-path runtime/polars-runtime-32/Cargo.toml --features numa --out dist
+
+            maturin build --profile dev --manifest-path polars-iceberg/Cargo.toml --out dist
+
+            maturin build --profile dev --manifest-path polars-database/Cargo.toml --out dist
+
+            uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
+
+            '
+          shell: bash
+          working-directory: py-polars
+        - run: pytest -n auto -m "not release and not benchmark and not docs"
+          shell: bash
+          working-directory: py-polars
+        - run: 'pytest -n auto -m "not release and not benchmark and not docs" tests/unit/io/test_multiscan.py
+
+            pytest -n auto -m "not release and not benchmark and not docs" tests/unit/io/test_scan_row_deletion.py
+
+            pytest -n auto -m "not release and not benchmark and not docs" tests/unit/io/test_iceberg.py
+
+            pytest -n auto -m "not release and not benchmark and not docs" tests/unit/io/test_iceberg_plugin_suite.py
+
+            '
+          env:
+            POLARS_FORCE_EMPTY_READER_CAPABILITIES: '1'
+          shell: bash
+          working-directory: py-polars
+      iceberg-released-plugin:
+        toolchains:
+        - python
+        extends: requirements
+        needs:
+        - python-wheels
+        inputs:
+        - py-polars/src/**
+        - py-polars/tests/**
+        - py-polars/pyproject.toml
+        modules:
+        - python:
+            version: '3.14'
+            install: false
+        env:
+          POLARS_TIMEOUT_MS: '60000'
+        steps:
+        - run: pip install uv
+        - run: 'uv pip install --system -U typing-extensions
+
+            uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
+
+            uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
+
+            uv pip install --system --no-deps -e .
+
+            uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32
+
+            uv pip install --system --no-deps "polars-iceberg==0.1.1"
+
+            python -c ''import polars_iceberg''
+
+            '
+          working-directory: py-polars
+          trust_inputs: the inline program only imports the plugin the step installed
+        - run: pytest -n auto -m "not release and not benchmark and not docs" tests/unit/io/test_iceberg.py tests/unit/io/test_iceberg_plugin.py tests/unit/io/test_iceberg_plugin_suite.py tests/unit/io/test_iceberg_delete.py
+            tests/unit/sql/test_catalogs.py
+          working-directory: py-polars
+      iceberg-released-polars:
+        toolchains:
+        - rust
+        - python
+        always_run: true
+        matrix:
+          polars:
+          - 2.1.0
+          - latest
+        inputs:
+        - py-polars/polars-iceberg/**
+        - Cargo.toml
+        - crates/**
+        - .github/scripts/smoke_test_polars_iceberg.py
+        modules:
+        - python:
+            version: '3.13'
+            install: false
+        steps:
+        - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b
+          with:
+            command: build
+            args: --manifest-path py-polars/polars-iceberg/Cargo.toml --out dist
+            manylinux: auto
+            maturin-version: 1.15.0
+        - run: 'pip install "polars${{ matrix.polars != ''latest'' && format(''=={0}'', matrix.polars) || '''' }}" "pyiceberg[sql-sqlite]==0.12.*" pyarrow
+
+            pip install --no-deps --force-reinstall --no-index --find-links dist polars-iceberg
+
+            '
+          trust_inputs: installs the released polars the matrix names, and the plugin the step before built
+        - run: python .github/scripts/smoke_test_polars_iceberg.py
+      bytecode-parser:
+        toolchains:
+        - python
+        inputs:
+        - py-polars/src/**
+        - py-polars/runtime/**
+        - .github/scripts/test_bytecode_parser.py
+        modules:
+        - python:
+            version: '3.11'
+            install: false
+        env:
+          PYTHONPATH: py-polars/src:py-polars/runtime/polars-runtime-32:py-polars
+        trust_inputs:
+          env.PYTHONPATH: the three folders are under py-polars/src and py-polars/runtime, which are inputs
+        steps:
+        - run: pip install ipython numpy pytest
+        - run: pytest .github/scripts/test_bytecode_parser.py
+      python-docs:
+        toolchains:
+        - python
+        inputs:
+        - py-polars/docs/**
+        - py-polars/src/polars/**
+        modules:
+        - python:
+            version: '3.14'
+            install: false
+        steps:
+        - run: pip install uv
+        - run: 'uv pip install --system --no-deps -e ..
+
+            uv pip install --system -r requirements-docs.txt
+
+            '
+          working-directory: py-polars/docs
+        - run: make html
+          env:
+            POLARS_VERSION: main
+          working-directory: py-polars/docs
+      ruff:
+        toolchains:
+        - python
+        inputs:
+        - py-polars/**/*.py
+        - py-polars/pyproject.toml
+        - py-polars/requirements-lint.txt
+        steps:
+        - uses: astral-sh/ruff-action@4919ec5cf1f49eff0871dbcea0da843445b837e6
+          with:
+            version-file: py-polars/requirements-lint.txt
+            args: --version
+        - run: ruff check --no-fix
+        - run: ruff format --diff
+      type-check:
+        toolchains:
+        - python
+        matrix:
+          python:
+          - '3.11'
+          - '3.14'
+        inputs:
+        - py-polars/src/**
+        - py-polars/tests/**
+        - py-polars/pyproject.toml
+        - py-polars/requirements-dev.txt
+        - py-polars/requirements-lint.txt
+        modules:
+        - python:
+            version: ${{ matrix.python }}
+            install: false
+        steps:
+        - run: pip install uv
+        - run: 'uv pip install --system -r requirements-dev.txt -r requirements-lint.txt
+
+            mypy
+
+            pyrefly check
+
+            pyrefly coverage check --public-only src
+
+            '
+          working-directory: py-polars
+      lint-global:
+        inputs:
+        - '**/*.md'
+        - '**/*.toml'
+        - dprint.json
+        - _typos.toml
+        - Makefile
+        - crates/**
+        - py-polars/**
+        - docs/**
+        steps:
+        - uses: dprint/check@9cb3a2b17a8e606d37aae341e49df3654933fc23
+        - uses: crate-ci/typos@bee27e3a4fd1ea2111cf90ab89cd076c870fce14
+        - run: sudo apt-get update && sudo apt-get install -y ripgrep
+        - run: make check-fixme
