@@ -39,6 +39,8 @@ workflows:
           run: 'nohup sh -c ''while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done'' >/dev/null 2>&1 &
 
             df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"'
+          shell: bash
+          trust_inputs: logs free disk for a trial run; reads no repository file
         - run: cargo test --lib --tests --bins --all-features -p polars-arrow -p polars-cli -p polars-compute -p polars-core -p polars-defs -p polars-io -p polars-io-ext-ffi -p polars-lazy -p polars-ops
             -p polars-parquet -p polars-plan -p polars-row -p polars-sql -p polars-stream -p polars-time -p polars-utils
           shell: bash
@@ -49,6 +51,8 @@ workflows:
           name: Lowest free disk
           if: always() && runner.os == 'Linux'
           run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+          shell: bash
+          trust_inputs: logs free disk for a trial run; reads no repository file
       rust-integration:
         extends: rust
         modules:

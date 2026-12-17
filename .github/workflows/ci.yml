@@ -85,18 +85,14 @@ jobs:
       hash_26: ${{ steps.hashes.outputs.hash_26 }}
       node_releases_0: ${{ steps.hashes.outputs.node_releases_0 }}
       node_releases_1: ${{ steps.hashes.outputs.node_releases_1 }}
-      action_refs_1: ${{ steps.hashes.outputs.action_refs_1 }}
       node_releases_2: ${{ steps.hashes.outputs.node_releases_2 }}
-      action_refs_2: ${{ steps.hashes.outputs.action_refs_2 }}
       node_releases_3: ${{ steps.hashes.outputs.node_releases_3 }}
       node_releases_4: ${{ steps.hashes.outputs.node_releases_4 }}
       rust_channels_4: ${{ steps.hashes.outputs.rust_channels_4 }}
       node_releases_5: ${{ steps.hashes.outputs.node_releases_5 }}
       node_releases_6: ${{ steps.hashes.outputs.node_releases_6 }}
-      action_refs_6: ${{ steps.hashes.outputs.action_refs_6 }}
       action_refs_7: ${{ steps.hashes.outputs.action_refs_7 }}
       node_releases_8: ${{ steps.hashes.outputs.node_releases_8 }}
-      action_refs_8: ${{ steps.hashes.outputs.action_refs_8 }}
       node_releases_9: ${{ steps.hashes.outputs.node_releases_9 }}
       node_releases_10: ${{ steps.hashes.outputs.node_releases_10 }}
       action_refs_10: ${{ steps.hashes.outputs.action_refs_10 }}
@@ -113,17 +109,12 @@ jobs:
       node_releases_16: ${{ steps.hashes.outputs.node_releases_16 }}
       action_refs_16: ${{ steps.hashes.outputs.action_refs_16 }}
       node_releases_17: ${{ steps.hashes.outputs.node_releases_17 }}
-      action_refs_17: ${{ steps.hashes.outputs.action_refs_17 }}
       action_refs_18: ${{ steps.hashes.outputs.action_refs_18 }}
       node_releases_19: ${{ steps.hashes.outputs.node_releases_19 }}
       node_releases_20: ${{ steps.hashes.outputs.node_releases_20 }}
-      action_refs_20: ${{ steps.hashes.outputs.action_refs_20 }}
       node_releases_21: ${{ steps.hashes.outputs.node_releases_21 }}
-      action_refs_21: ${{ steps.hashes.outputs.action_refs_21 }}
       node_releases_22: ${{ steps.hashes.outputs.node_releases_22 }}
-      action_refs_22: ${{ steps.hashes.outputs.action_refs_22 }}
       node_releases_23: ${{ steps.hashes.outputs.node_releases_23 }}
-      action_refs_23: ${{ steps.hashes.outputs.action_refs_23 }}
       node_releases_24: ${{ steps.hashes.outputs.node_releases_24 }}
       node_releases_25: ${{ steps.hashes.outputs.node_releases_25 }}
       node_releases_26: ${{ steps.hashes.outputs.node_releases_26 }}
@@ -149,40 +140,40 @@ jobs:
         set -euo pipefail
         cigen plan --github-hashes \
           --github-job 'bytecode-parser#0:bytecode-parser=d57c13c63d0e600e@924d6360fe754483' \
-          --github-job 'check-dsl-schema#1:check-dsl-schema=c4d0ee24f6739fa0@75a515e5666af01d' \
-          --github-job 'check-features#2:check-features=c031ddc588a9ac11@2a514f29570f9633' \
+          --github-job 'check-dsl-schema#1:check-dsl-schema=c4d0ee24f6739fa0@a57eddfd4404e42c' \
+          --github-job 'check-features#2:check-features=c031ddc588a9ac11@608c9135de30d217' \
           --github-job 'clippy-nightly#3:clippy-nightly=e60cce4e26cf8e4d@a9f3c79ab7016faa' \
           --github-job 'clippy-stable#4:clippy-stable=00dfc3a570a5bb10@ad1b555be23ff4d0' \
           --github-job 'deny#5:deny=96af663ad8b85425@149ec0d6618c2b14' \
-          --github-job 'iceberg-released-plugin#6:iceberg-released-plugin=3c2a8422891e8c7d@c5c4eed310a42fbb' \
+          --github-job 'iceberg-released-plugin#6:iceberg-released-plugin=3c2a8422891e8c7d@5d8e2d024f85e69b' \
           --github-job 'lint-global#7:lint-global@d14a0932d993a89f' \
-          --github-job 'miri#8:miri=993f2a3f0e81c43d@2e92e3e77977707b' \
+          --github-job 'miri#8:miri=993f2a3f0e81c43d@6b938a4ff87a5645' \
           --github-job 'python-docs#9:python-docs=3c2a8422891e8c7d@6613407d03b3e240' \
-          --github-job 'python-test-100000-3_11-default#10:python-test=d57c13c63d0e600e@18368f03488ce7c7' \
+          --github-job 'python-test-100000-3_11-default#10:python-test=d57c13c63d0e600e@16c6efa7a077ffa1' \
           --github-matrix 'python-test-100000-3_11-default={"morsel":"100000","python":"3.11","variant":"default"}' \
-          --github-job 'python-test-100000-3_12-default#11:python-test=f4da29da26d2da89@18368f03488ce7c7' \
+          --github-job 'python-test-100000-3_12-default#11:python-test=f4da29da26d2da89@16c6efa7a077ffa1' \
           --github-matrix 'python-test-100000-3_12-default={"morsel":"100000","python":"3.12","variant":"default"}' \
-          --github-job 'python-test-100000-3_13-default#12:python-test=0338dc88d2eafdc3@18368f03488ce7c7' \
+          --github-job 'python-test-100000-3_13-default#12:python-test=0338dc88d2eafdc3@16c6efa7a077ffa1' \
           --github-matrix 'python-test-100000-3_13-default={"morsel":"100000","python":"3.13","variant":"default"}' \
-          --github-job 'python-test-100000-3_14-default#13:python-test=3c2a8422891e8c7d@18368f03488ce7c7' \
+          --github-job 'python-test-100000-3_14-default#13:python-test=3c2a8422891e8c7d@16c6efa7a077ffa1' \
           --github-matrix 'python-test-100000-3_14-default={"morsel":"100000","python":"3.14","variant":"default"}' \
-          --github-job 'python-test-100000-3_14-in_memory#14:python-test=3c2a8422891e8c7d@18368f03488ce7c7' \
+          --github-job 'python-test-100000-3_14-in_memory#14:python-test=3c2a8422891e8c7d@16c6efa7a077ffa1' \
           --github-matrix 'python-test-100000-3_14-in_memory={"morsel":"100000","python":"3.14","variant":"in_memory"}' \
-          --github-job 'python-test-3_14-4-default#15:python-test=3c2a8422891e8c7d@18368f03488ce7c7' \
+          --github-job 'python-test-3_14-4-default#15:python-test=3c2a8422891e8c7d@16c6efa7a077ffa1' \
           --github-matrix 'python-test-3_14-4-default={"morsel":"4","python":"3.14","variant":"default"}' \
           --github-job 'python-test-windows#16:python-test-windows=0704da504b6e7852@d2630d7401a86e43' \
           --github-windows-job python-test-windows \
-          --github-job 'python-wheels#17:python-wheels=3c2a8422891e8c7d@ed5b05f00ccd3cbe' \
+          --github-job 'python-wheels#17:python-wheels=3c2a8422891e8c7d@54927169443e2efe' \
           --github-job 'ruff#18:ruff@3daf582beb3734c0' \
           --github-job 'rust-docs#19:rust-docs=2e39a90c0378ff0c@856e6896782405c6' \
-          --github-job 'rust-integration-ubuntu-latest#20:rust-integration=c4d0ee24f6739fa0@0c2d7df926e078dc' \
+          --github-job 'rust-integration-ubuntu-latest#20:rust-integration=c4d0ee24f6739fa0@a9e94ae4b1b286b4' \
           --github-matrix 'rust-integration-ubuntu-latest={"os":"ubuntu-latest"}' \
-          --github-job 'rust-integration-windows-latest#21:rust-integration=c4d0ee24f6739fa0@0c2d7df926e078dc' \
+          --github-job 'rust-integration-windows-latest#21:rust-integration=c4d0ee24f6739fa0@a9e94ae4b1b286b4' \
           --github-matrix 'rust-integration-windows-latest={"os":"windows-latest"}' \
           --github-windows-job rust-integration-windows-latest \
-          --github-job 'rust-test-ubuntu-latest#22:rust-test=c4d0ee24f6739fa0@6591d5cab1f19dcb' \
+          --github-job 'rust-test-ubuntu-latest#22:rust-test=c4d0ee24f6739fa0@c428a1bb790ea56f' \
           --github-matrix 'rust-test-ubuntu-latest={"os":"ubuntu-latest"}' \
-          --github-job 'rust-test-windows-latest#23:rust-test=c4d0ee24f6739fa0@6591d5cab1f19dcb' \
+          --github-job 'rust-test-windows-latest#23:rust-test=c4d0ee24f6739fa0@c428a1bb790ea56f' \
           --github-matrix 'rust-test-windows-latest={"os":"windows-latest"}' \
           --github-windows-job rust-test-windows-latest \
           --github-job 'rustfmt#24:rustfmt=4f7f268f45a58b16@3daaef170729e515' \
@@ -653,7 +644,7 @@ jobs:
           --job check-dsl-schema \
           --base-dir . \
           --modules-digest c4d0ee24f6739fa0 \
-          --definition-digest 75a515e5666af01d \
+          --definition-digest a57eddfd4404e42c \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -662,7 +653,6 @@ jobs:
       env:
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_1 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_1 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_1 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -694,9 +684,18 @@ jobs:
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         save-if: ${{ (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
+      if: runner.os == 'Linux'
+      shell: bash
     - run: cargo build --all-features
     - run: ./target/debug/dsl-schema check-hashes
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
+      shell: bash
     - name: Mark the job passed
       id: cigen_passed
       if: ${{ success() }}
@@ -742,7 +741,7 @@ jobs:
           --job check-features \
           --base-dir . \
           --modules-digest c031ddc588a9ac11 \
-          --definition-digest 2a514f29570f9633 \
+          --definition-digest 608c9135de30d217 \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -751,7 +750,6 @@ jobs:
       env:
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_2 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_2 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_2 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -787,9 +785,18 @@ jobs:
       uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
       with:
         tool: ${{ steps.compute_hash.outputs.cargo_tool_release_008f22605b37 && format('cargo-hack@{0}', steps.compute_hash.outputs.cargo_tool_release_008f22605b37) || 'cargo-hack' }}
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
+      if: runner.os == 'Linux'
+      shell: bash
     - run: cargo hack check -p polars --each-feature --no-dev-deps && cargo check -p polars-stream
     - run: cargo check -p pyo3-polars --no-default-features --features pyo3-polars/derive,polars/bigidx
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
+      shell: bash
     - name: Mark the job passed
       id: cigen_passed
       if: ${{ success() }}
@@ -1109,7 +1116,7 @@ jobs:
           --job iceberg-released-plugin \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest c5c4eed310a42fbb \
+          --definition-digest 5d8e2d024f85e69b \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -1118,7 +1125,6 @@ jobs:
       env:
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_6 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_6 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_6 }}
       shell: bash
     - name: Get python-wheels's outputs
       uses: ./.github/cigen/outputs-get
@@ -1306,7 +1312,7 @@ jobs:
           --job miri \
           --base-dir . \
           --modules-digest 993f2a3f0e81c43d \
-          --definition-digest 2e92e3e77977707b \
+          --definition-digest 6b938a4ff87a5645 \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -1315,7 +1321,6 @@ jobs:
       env:
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_8 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_8 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_8 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -1345,9 +1350,18 @@ jobs:
           fi
         fi
       shell: bash
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
+      if: runner.os == 'Linux'
+      shell: bash
     - run: cargo miri setup
     - run: cargo miri test --features object -p polars-core
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
+      shell: bash
     - name: Mark the job passed
       id: cigen_passed
       if: ${{ success() }}
@@ -1473,7 +1487,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest d57c13c63d0e600e \
-          --definition-digest 18368f03488ce7c7 \
+          --definition-digest 16c6efa7a077ffa1 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1602,7 +1616,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest f4da29da26d2da89 \
-          --definition-digest 18368f03488ce7c7 \
+          --definition-digest 16c6efa7a077ffa1 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1731,7 +1745,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 0338dc88d2eafdc3 \
-          --definition-digest 18368f03488ce7c7 \
+          --definition-digest 16c6efa7a077ffa1 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1860,7 +1874,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 18368f03488ce7c7 \
+          --definition-digest 16c6efa7a077ffa1 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1989,7 +2003,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 18368f03488ce7c7 \
+          --definition-digest 16c6efa7a077ffa1 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2118,7 +2132,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 18368f03488ce7c7 \
+          --definition-digest 16c6efa7a077ffa1 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2356,7 +2370,7 @@ jobs:
           --job python-wheels \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest ed5b05f00ccd3cbe \
+          --definition-digest 54927169443e2efe \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -2365,7 +2379,6 @@ jobs:
       env:
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_17 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_17 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_17 }}
       shell: bash
     - name: Set up Python
       uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -2374,11 +2387,20 @@ jobs:
         check-latest: true
         python-version: ${{ steps.compute_hash.outputs.python_release_cdb4ee2aea69 || '3.14' }}
       id: python
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
+      if: runner.os == 'Linux'
+      shell: bash
     - run: pip install 'maturin>=1.15.0'
     - run: maturin build --profile dev --manifest-path py-polars/runtime/polars-runtime-32/Cargo.toml --features numa --out py-polars/dist
     - run: maturin build --profile dev --manifest-path py-polars/polars-iceberg/Cargo.toml --out py-polars/dist
     - run: maturin build --profile dev --manifest-path py-polars/polars-database/Cargo.toml --out py-polars/dist
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
+      shell: bash
     - name: Pack the job's outputs
       env:
         CIGEN_JOB: python-wheels
@@ -2590,7 +2612,7 @@ jobs:
           --job rust-integration \
           --base-dir . \
           --modules-digest c4d0ee24f6739fa0 \
-          --definition-digest 0c2d7df926e078dc \
+          --definition-digest a9e94ae4b1b286b4 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2601,7 +2623,6 @@ jobs:
         CIGEN_MATRIX: '{"os":"ubuntu-latest"}'
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_20 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_20 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_20 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -2633,9 +2654,17 @@ jobs:
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         save-if: ${{ (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
       if: runner.os == 'Linux'
+      shell: bash
     - run: cargo test --all-features -p polars --test it
+      shell: bash
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
       shell: bash
     - name: Mark the job passed
       id: cigen_passed
@@ -2677,7 +2706,7 @@ jobs:
           --job rust-integration \
           --base-dir . \
           --modules-digest c4d0ee24f6739fa0 \
-          --definition-digest 0c2d7df926e078dc \
+          --definition-digest a9e94ae4b1b286b4 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2688,7 +2717,6 @@ jobs:
         CIGEN_MATRIX: '{"os":"windows-latest"}'
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_21 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_21 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_21 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -2720,9 +2748,17 @@ jobs:
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         save-if: ${{ (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
       if: runner.os == 'Linux'
+      shell: bash
     - run: cargo test --all-features -p polars --test it
+      shell: bash
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
       shell: bash
     - name: Mark the job passed
       id: cigen_passed
@@ -2769,7 +2805,7 @@ jobs:
           --job rust-test \
           --base-dir . \
           --modules-digest c4d0ee24f6739fa0 \
-          --definition-digest 6591d5cab1f19dcb \
+          --definition-digest c428a1bb790ea56f \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2780,7 +2816,6 @@ jobs:
         CIGEN_MATRIX: '{"os":"ubuntu-latest"}'
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_22 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_22 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_22 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -2812,12 +2847,20 @@ jobs:
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         save-if: ${{ (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
       if: runner.os == 'Linux'
+      shell: bash
     - run: cargo test --lib --tests --bins --all-features -p polars-arrow -p polars-cli -p polars-compute -p polars-core -p polars-defs -p polars-io -p polars-io-ext-ffi -p polars-lazy -p polars-ops -p polars-parquet -p polars-plan -p polars-row -p polars-sql -p polars-stream -p polars-time -p polars-utils
       shell: bash
     - run: cargo test --lib -p polars-iceberg
       if: runner.os == 'Linux'
+      shell: bash
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
       shell: bash
     - name: Mark the job passed
       id: cigen_passed
@@ -2859,7 +2902,7 @@ jobs:
           --job rust-test \
           --base-dir . \
           --modules-digest c4d0ee24f6739fa0 \
-          --definition-digest 6591d5cab1f19dcb \
+          --definition-digest c428a1bb790ea56f \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2870,7 +2913,6 @@ jobs:
         CIGEN_MATRIX: '{"os":"windows-latest"}'
         CIGEN_EXPECT: ${{ needs.cigen_plan.outputs.hash_23 }}
         CIGEN_NODE_RELEASES: ${{ needs.cigen_plan.outputs.node_releases_23 }}
-        CIGEN_ACTION_REFS: ${{ needs.cigen_plan.outputs.action_refs_23 }}
       shell: bash
     - name: Install Rust toolchain
       run: |
@@ -2902,12 +2944,20 @@ jobs:
       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         save-if: ${{ (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) && (github.event_name == 'push' || github.event_name == 'pull_request' || github.event_name == 'merge_group' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
-    - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+    - name: Watch free disk
+      run: |-
+        nohup sh -c 'while :; do df -B1 --output=avail / | tail -1 >> "$RUNNER_TEMP/df.log"; sleep 5; done' >/dev/null 2>&1 &
+        df -B1 --output=avail / | tail -1 > "$RUNNER_TEMP/df-start"
       if: runner.os == 'Linux'
+      shell: bash
     - run: cargo test --lib --tests --bins --all-features -p polars-arrow -p polars-cli -p polars-compute -p polars-core -p polars-defs -p polars-io -p polars-io-ext-ffi -p polars-lazy -p polars-ops -p polars-parquet -p polars-plan -p polars-row -p polars-sql -p polars-stream -p polars-time -p polars-utils
       shell: bash
     - run: cargo test --lib -p polars-iceberg
       if: runner.os == 'Linux'
+      shell: bash
+    - name: Lowest free disk
+      run: echo "DISK start=$(cat "$RUNNER_TEMP/df-start") lowest=$(sort -n "$RUNNER_TEMP/df.log" | head -1) end=$(df -B1 --output=avail / | tail -1)"
+      if: always() && runner.os == 'Linux'
       shell: bash
     - name: Mark the job passed
       id: cigen_passed
