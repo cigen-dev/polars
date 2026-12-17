@@ -136,12 +136,12 @@ jobs:
       run: |
         cd "$GITHUB_WORKSPACE" || exit 1
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        9a8f6217367b58c8394a6374cef68448c9292f19cdba392cfe7d11f7a106d5a6  .github/cigen/install.sh
+        e7b857cbbf02685cf91c344002ea105aaf3800f3d12f6455b17b764677c9e536  .github/cigen/install.sh
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Hash the planned jobs
       id: hashes
@@ -156,7 +156,7 @@ jobs:
           --github-job 'deny#5:deny=96af663ad8b85425@149ec0d6618c2b14' \
           --github-job 'iceberg-released-plugin#6:iceberg-released-plugin=3c2a8422891e8c7d@c5c4eed310a42fbb' \
           --github-job 'lint-global#7:lint-global@d14a0932d993a89f' \
-          --github-job 'miri#8:miri=6d86a52498bc7a2f@2e92e3e77977707b' \
+          --github-job 'miri#8:miri=993f2a3f0e81c43d@2e92e3e77977707b' \
           --github-job 'python-docs#9:python-docs=3c2a8422891e8c7d@6613407d03b3e240' \
           --github-job 'python-test-100000-3_11-default#10:python-test=d57c13c63d0e600e@18368f03488ce7c7' \
           --github-matrix 'python-test-100000-3_11-default={"morsel":"100000","python":"3.11","variant":"default"}' \
@@ -580,9 +580,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -640,9 +640,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -729,9 +729,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -822,9 +822,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -910,9 +910,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1000,9 +1000,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1096,9 +1096,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1235,9 +1235,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1293,9 +1293,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1305,7 +1305,7 @@ jobs:
         cigen hash \
           --job miri \
           --base-dir . \
-          --modules-digest 6d86a52498bc7a2f \
+          --modules-digest 993f2a3f0e81c43d \
           --definition-digest 2e92e3e77977707b \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1327,7 +1327,7 @@ jobs:
         cigen_rust_works() {
           rustup run "$(rustup show active-toolchain | cut -d' ' -f1)" rustc --version &&
           rustup run "$(rustup show active-toolchain | cut -d' ' -f1)" cargo --version &&
-          rustup run "$(rustup show active-toolchain | cut -d' ' -f1)" cargo-miri --version
+          rustup run "$(rustup show active-toolchain | cut -d' ' -f1)" cargo miri --version
         }
         if ! { cigen_rust_install && cigen_rust_works; }; then
           echo "warning: the toolchain file's Rust didn't install whole; uninstalling it and installing it again" >&2
@@ -1377,9 +1377,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1460,9 +1460,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1589,9 +1589,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1718,9 +1718,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1847,9 +1847,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -1976,9 +1976,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2105,9 +2105,9 @@ jobs:
         8076c78b2d7f517b3b6eab18e16be9dd75fbe1c3c400326a5f725a954e4f187c  .github/cigen/outputs-get/action.yml
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2220,9 +2220,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2339,13 +2339,13 @@ jobs:
     - name: Check cigen's files
       run: |
         (sha256sum -c||shasum -a 256 -c)<<E||{ echo "::error::cigen's files fail their check (above): run cigen generate";exit 1;}
-        9a8f6217367b58c8394a6374cef68448c9292f19cdba392cfe7d11f7a106d5a6  .github/cigen/install.sh
+        e7b857cbbf02685cf91c344002ea105aaf3800f3d12f6455b17b764677c9e536  .github/cigen/install.sh
         d81b01352aa18f35d30e8a5f3ce976e7125e57faec7776a39b2881ec9679988e  .github/cigen/outputs-pack.bash
         E
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2433,9 +2433,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2488,9 +2488,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2577,9 +2577,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2664,9 +2664,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2756,9 +2756,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2846,9 +2846,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -2942,9 +2942,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3023,9 +3023,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3091,9 +3091,9 @@ jobs:
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
-        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.8.0
+        sh "$GITHUB_WORKSPACE/.github/cigen/install.sh" 0.9.0
       shell: bash
     - name: Compute source hash
       id: compute_hash
@@ -3190,10 +3190,10 @@ jobs:
         echo "## Skipping was off" >> "$GITHUB_STEP_SUMMARY"
         echo "cigen_plan made no plan for this run (it failed, was cancelled, timed out or didn't run), so skipping was off and the plan skipped no job. This check still judges the jobs' own results. Look at the cigen_plan job to get skipping back." >> "$GITHUB_STEP_SUMMARY"
       shell: bash
-    - name: Install cigen 0.8.0
+    - name: Install cigen 0.9.0
       run: |
         set -eu
-        version=0.8.0
+        version=0.9.0
         base="${CIGEN_RELEASE_URL:-https://github.com/DocSpring/cigen/releases/download}"
         system=$(uname -s)
         case "$system" in
