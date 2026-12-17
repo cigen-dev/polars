@@ -190,7 +190,7 @@ workflows:
               uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
               uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
               uv pip install --system --no-deps -e .
-              uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+              uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
             working-directory: py-polars
           - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0 # v2
           - run: |
@@ -262,7 +262,7 @@ workflows:
               maturin build --profile dev --manifest-path runtime/polars-runtime-32/Cargo.toml --features numa --out dist
               maturin build --profile dev --manifest-path polars-iceberg/Cargo.toml --out dist
               maturin build --profile dev --manifest-path polars-database/Cargo.toml --out dist
-              uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+              uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
             shell: bash
             working-directory: py-polars
           - run: pytest -n auto -m "not release and not benchmark and not docs"
@@ -294,7 +294,7 @@ workflows:
               uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
               uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
               uv pip install --system --no-deps -e .
-              uv pip install --system --no-deps --find-links dist polars-runtime-32
+              uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32
               uv pip install --system --no-deps "polars-iceberg==0.1.1"
               python -c 'import polars_iceberg'
             working-directory: py-polars
@@ -321,7 +321,7 @@ workflows:
               maturin-version: 1.15.0
           - run: |
               pip install "polars${{ matrix.polars != 'latest' && format('=={0}', matrix.polars) || '' }}" "pyiceberg[sql-sqlite]==0.12.*" pyarrow
-              pip install --no-deps --force-reinstall --find-links dist polars-iceberg
+              pip install --no-deps --force-reinstall --no-index --find-links dist polars-iceberg
             trust_inputs: installs the released polars the matrix names, and the plugin the step before built
           - run: python .github/scripts/smoke_test_polars_iceberg.py
       bytecode-parser:

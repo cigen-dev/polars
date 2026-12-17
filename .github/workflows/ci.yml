@@ -154,23 +154,23 @@ jobs:
           --github-job 'clippy-nightly#3:clippy-nightly=e60cce4e26cf8e4d@a9f3c79ab7016faa' \
           --github-job 'clippy-stable#4:clippy-stable=00dfc3a570a5bb10@ad1b555be23ff4d0' \
           --github-job 'deny#5:deny=96af663ad8b85425@149ec0d6618c2b14' \
-          --github-job 'iceberg-released-plugin#6:iceberg-released-plugin=3c2a8422891e8c7d@8a3c9eea6851f84e' \
+          --github-job 'iceberg-released-plugin#6:iceberg-released-plugin=3c2a8422891e8c7d@c5c4eed310a42fbb' \
           --github-job 'lint-global#7:lint-global@d14a0932d993a89f' \
           --github-job 'miri#8:miri=6d86a52498bc7a2f@2e92e3e77977707b' \
           --github-job 'python-docs#9:python-docs=3c2a8422891e8c7d@6613407d03b3e240' \
-          --github-job 'python-test-100000-3_11-default#10:python-test=d57c13c63d0e600e@4dd5620ebd258b9a' \
+          --github-job 'python-test-100000-3_11-default#10:python-test=d57c13c63d0e600e@18368f03488ce7c7' \
           --github-matrix 'python-test-100000-3_11-default={"morsel":"100000","python":"3.11","variant":"default"}' \
-          --github-job 'python-test-100000-3_12-default#11:python-test=f4da29da26d2da89@4dd5620ebd258b9a' \
+          --github-job 'python-test-100000-3_12-default#11:python-test=f4da29da26d2da89@18368f03488ce7c7' \
           --github-matrix 'python-test-100000-3_12-default={"morsel":"100000","python":"3.12","variant":"default"}' \
-          --github-job 'python-test-100000-3_13-default#12:python-test=0338dc88d2eafdc3@4dd5620ebd258b9a' \
+          --github-job 'python-test-100000-3_13-default#12:python-test=0338dc88d2eafdc3@18368f03488ce7c7' \
           --github-matrix 'python-test-100000-3_13-default={"morsel":"100000","python":"3.13","variant":"default"}' \
-          --github-job 'python-test-100000-3_14-default#13:python-test=3c2a8422891e8c7d@4dd5620ebd258b9a' \
+          --github-job 'python-test-100000-3_14-default#13:python-test=3c2a8422891e8c7d@18368f03488ce7c7' \
           --github-matrix 'python-test-100000-3_14-default={"morsel":"100000","python":"3.14","variant":"default"}' \
-          --github-job 'python-test-100000-3_14-in_memory#14:python-test=3c2a8422891e8c7d@4dd5620ebd258b9a' \
+          --github-job 'python-test-100000-3_14-in_memory#14:python-test=3c2a8422891e8c7d@18368f03488ce7c7' \
           --github-matrix 'python-test-100000-3_14-in_memory={"morsel":"100000","python":"3.14","variant":"in_memory"}' \
-          --github-job 'python-test-3_14-4-default#15:python-test=3c2a8422891e8c7d@4dd5620ebd258b9a' \
+          --github-job 'python-test-3_14-4-default#15:python-test=3c2a8422891e8c7d@18368f03488ce7c7' \
           --github-matrix 'python-test-3_14-4-default={"morsel":"4","python":"3.14","variant":"default"}' \
-          --github-job 'python-test-windows#16:python-test-windows=0704da504b6e7852@e3b09da33d0565ea' \
+          --github-job 'python-test-windows#16:python-test-windows=0704da504b6e7852@d2630d7401a86e43' \
           --github-windows-job python-test-windows \
           --github-job 'python-wheels#17:python-wheels=3c2a8422891e8c7d@ed5b05f00ccd3cbe' \
           --github-job 'ruff#18:ruff@3daf582beb3734c0' \
@@ -1109,7 +1109,7 @@ jobs:
           --job iceberg-released-plugin \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 8a3c9eea6851f84e \
+          --definition-digest c5c4eed310a42fbb \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -1144,7 +1144,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32
         uv pip install --system --no-deps "polars-iceberg==0.1.1"
         python -c 'import polars_iceberg'
       working-directory: py-polars
@@ -1192,7 +1192,7 @@ jobs:
         maturin-version: 1.15.0
     - run: |
         pip install "polars${{ '2.1.0' != 'latest' && format('=={0}', '2.1.0') || '' }}" "pyiceberg[sql-sqlite]==0.12.*" pyarrow
-        pip install --no-deps --force-reinstall --find-links dist polars-iceberg
+        pip install --no-deps --force-reinstall --no-index --find-links dist polars-iceberg
     - run: python .github/scripts/smoke_test_polars_iceberg.py
   iceberg-released-polars-latest:
     runs-on: ubuntu-latest
@@ -1221,7 +1221,7 @@ jobs:
         maturin-version: 1.15.0
     - run: |
         pip install "polars${{ 'latest' != 'latest' && format('=={0}', 'latest') || '' }}" "pyiceberg[sql-sqlite]==0.12.*" pyarrow
-        pip install --no-deps --force-reinstall --find-links dist polars-iceberg
+        pip install --no-deps --force-reinstall --no-index --find-links dist polars-iceberg
     - run: python .github/scripts/smoke_test_polars_iceberg.py
   lint-global:
     runs-on: ubuntu-latest
@@ -1473,7 +1473,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest d57c13c63d0e600e \
-          --definition-digest 4dd5620ebd258b9a \
+          --definition-digest 18368f03488ce7c7 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1510,7 +1510,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       working-directory: py-polars
     - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
     - run: |
@@ -1602,7 +1602,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest f4da29da26d2da89 \
-          --definition-digest 4dd5620ebd258b9a \
+          --definition-digest 18368f03488ce7c7 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1639,7 +1639,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       working-directory: py-polars
     - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
     - run: |
@@ -1731,7 +1731,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 0338dc88d2eafdc3 \
-          --definition-digest 4dd5620ebd258b9a \
+          --definition-digest 18368f03488ce7c7 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1768,7 +1768,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       working-directory: py-polars
     - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
     - run: |
@@ -1860,7 +1860,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 4dd5620ebd258b9a \
+          --definition-digest 18368f03488ce7c7 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -1897,7 +1897,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       working-directory: py-polars
     - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
     - run: |
@@ -1989,7 +1989,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 4dd5620ebd258b9a \
+          --definition-digest 18368f03488ce7c7 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2026,7 +2026,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       working-directory: py-polars
     - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
     - run: |
@@ -2118,7 +2118,7 @@ jobs:
           --job python-test \
           --base-dir . \
           --modules-digest 3c2a8422891e8c7d \
-          --definition-digest 4dd5620ebd258b9a \
+          --definition-digest 18368f03488ce7c7 \
           --matrix "$CIGEN_MATRIX" \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
@@ -2155,7 +2155,7 @@ jobs:
         uv pip install --system --compile-bytecode -r requirements-dev.txt -r requirements-ci.txt --index-strategy=unsafe-best-match
         uv pip uninstall --system polars-runtime-32 polars-runtime-64 polars-runtime-compat
         uv pip install --system --no-deps -e .
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       working-directory: py-polars
     - uses: ts-graphviz/setup-graphviz@6005aebc0168bb7f1c4b55f1e611648e57fb15d0
     - run: |
@@ -2233,7 +2233,7 @@ jobs:
           --job python-test-windows \
           --base-dir . \
           --modules-digest 0704da504b6e7852 \
-          --definition-digest e3b09da33d0565ea \
+          --definition-digest d2630d7401a86e43 \
           --expect "$CIGEN_EXPECT" \
           --node-releases "$CIGEN_NODE_RELEASES" \
           --toolchains "${RUNNER_TEMP:-/tmp}/cigen-toolchains.json" \
@@ -2293,7 +2293,7 @@ jobs:
         maturin build --profile dev --manifest-path runtime/polars-runtime-32/Cargo.toml --features numa --out dist
         maturin build --profile dev --manifest-path polars-iceberg/Cargo.toml --out dist
         maturin build --profile dev --manifest-path polars-database/Cargo.toml --out dist
-        uv pip install --system --no-deps --find-links dist polars-runtime-32 polars-iceberg polars-database
+        uv pip install --system --no-deps --no-index --find-links dist polars-runtime-32 polars-iceberg polars-database
       shell: bash
       working-directory: py-polars
     - run: pytest -n auto -m "not release and not benchmark and not docs"
